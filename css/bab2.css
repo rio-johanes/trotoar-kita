@@ -1,0 +1,22 @@
+/* ============================================================
+   BAB 2 · Sore sampai Malam
+   - Layar ponsel: chat Alek dengan teman kampus di malam hari
+     (juga dipakai untuk pesan Ibu ke Budi saat istirahat siang)
+   ============================================================ */
+
+#phone {
+  position: absolute; right: 2.2em; top: .9em; width: 15em; height: 21.6em;
+  display: none; flex-direction: column; gap: .5em;
+  padding: .6em; font-size: .9em;
+  background: #14181f; border: .22em solid #3a4150; border-radius: 1.2em;
+  box-shadow: 0 0 2.4em rgba(120, 170, 255, .35);
+}
+#phone.on { display: flex; }
+.ph-head { text-align: center; font-weight: 700; color: #cfe0ff; font-size: .85em; padding-bottom: .3em; border-bottom: 1px solid #2a3140; }
+.ph-body { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: .45em; padding: .2em; }
+.ph-msg { max-width: 82%; padding: .45em .65em; border-radius: .8em; font-size: .85em; line-height: 1.3; animation: phIn .25s ease; }
+.ph-msg.them { align-self: flex-start; background: #e9edf5; color: #1f2a1f; border-bottom-left-radius: .2em; }
+.ph-msg.me { align-self: flex-end; background: #2f9e5a; color: #fff; border-bottom-right-radius: .2em; }
+.ph-msg.typing { opacity: .6; letter-spacing: .15em; }
+#ph-next { width: auto; padding: .5em .8em; font-size: .85em; text-align: center; }
+@keyframes phIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }

@@ -1,0 +1,70 @@
+/* ============================================================
+   BAB 1 · Menuju Kampus (pagi)
+   - Level lari Alek ke kampus (HUD, bar rasa aman, tombol lompat/menunduk)
+     (level lari yang sama dipakai lagi di Bab 2: perjalanan pulang)
+   - Tombol jalur motor saat Budi berangkat kerja (dipakai lagi di perjalanan pulang & Bab 3)
+   ============================================================ */
+
+/* ----- Level lari Alek ----- */
+#game {
+  padding: 0;
+  gap: 0;
+  justify-content: flex-start;
+}
+
+/* Bar atas: level, jarak, nyawa */
+.hud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 12px;
+  font-size: 13px;
+  background: var(--card);
+  border-bottom: 3px solid var(--ink);
+}
+.hud-pause { width: auto; padding: 6px 12px; }
+
+/* Progress jarak */
+.bar {
+  flex: 1;
+  min-width: 120px;
+  height: 12px;
+  overflow: hidden;
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+}
+.bar i { display: block; width: 0; height: 100%; background: var(--g); }
+
+canvas {
+  display: block;
+  width: 100%;
+  max-width: 900px;
+  background: #fdecc8;
+  touch-action: manipulation;
+}
+
+.controls {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  max-width: 900px;
+  padding: 12px;
+}
+
+/* Wajah karakter di HUD (muncul kalau mc-faces.png ada) */
+.hud-face {
+  display: none;
+  width: 36px;
+  height: 36px;
+  background: var(--bg);
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+}
+
+/* ----- Perjalanan motor Budi ----- */
+/* Tombol jalur motor (layar sentuh) */
+#ride-controls .ctl-lane { width: auto; flex: 1; font-size: 15px; }

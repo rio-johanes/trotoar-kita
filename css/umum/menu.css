@@ -1,0 +1,72 @@
+/* ===== MENU UTAMA ===== */
+#menu {
+  /* langit -> taman -> trotoar -> jalan */
+  background: linear-gradient(
+    #ffd9a0,
+    #ffe9c4 45%,
+    #a8d5b0 45%,
+    #d9c08a 75%,
+    #6b6f7a 75%
+  );
+}
+
+.logo {
+  padding: 8px 22px;
+  font-size: 34px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  color: #1f2a1f;
+  background: var(--y);
+  border: 4px solid var(--ink);
+  border-radius: 14px;
+  box-shadow: 0 5px 0 var(--shadow);
+  transform: rotate(-2deg);
+}
+
+.tag {
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-align: center;
+  color: #1f2a1f;
+}
+
+.menu-art { font-size: 64px; }
+
+.menu-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 340px;
+}
+
+/* ===== MENU BARU (gambar 16:9, tombol transparan di atas gambar) ===== */
+#menu { background: #0d130d; padding: 0; justify-content: center; align-items: center; }
+.menu-stage {
+  position: relative;
+  width: min(100vw, calc(100vh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  font-size: calc(min(100vw, calc(100vh * 16 / 9)) / 100);
+  user-select: none;
+}
+.menu-img { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+#menu-mc {
+  position: absolute; pointer-events: none; image-rendering: pixelated;
+  left: 4.06%; top: 40.4%; width: 24.85%;     /* kaki karakter di trotoar kuning, kiri pohon */
+}
+.hot {
+  position: absolute; left: var(--x); top: var(--y); width: var(--w); height: var(--h);
+  background: rgba(255,255,255,0); border: 0; border-radius: 1.4em; cursor: pointer;
+  transition: background .12s, transform .08s, box-shadow .12s;
+}
+.hot:hover, .hot:focus-visible { background: rgba(255,255,255,.16); box-shadow: 0 0 0 .25em rgba(255,255,255,.75); outline: none; }
+.hot:active { transform: translateY(.25em); background: rgba(0,0,0,.12); }
+.menu-tag {
+  position: absolute; left: 50%; bottom: 1.2%; transform: translateX(-50%);
+  padding: .35em 1.2em; border-radius: 1em; white-space: nowrap;
+  font-size: max(10px, 1.1em); color: #fff; background: rgba(13,19,13,.62);
+}
+.menu-fs { position: absolute; right: 1.5%; top: 2.5%; padding: .3em .7em; font-size: max(14px, 2em); }
+@media (max-width: 640px) { .menu-tag { white-space: normal; width: 92%; text-align: center; font-size: 10px; } }
+#menu-mc { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+.menu-fs { width: auto; text-align: center; }

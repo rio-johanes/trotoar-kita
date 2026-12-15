@@ -1,0 +1,31 @@
+/* ===== PILIH MODE ===== */
+.modes-title { font-size: 28px; }
+
+.modes-desc {
+  max-width: 520px;
+  text-align: center;
+}
+
+.modes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  width: 100%;
+  max-width: 760px;
+}
+
+/* Gambar kartu mode */
+.art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 120px;
+  margin: 10px 0;
+  font-size: 44px;
+  background: linear-gradient(#ffd9a0, #e8c98a 60%, #6b6f7a 60%);
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+}
+.art-story { background: linear-gradient(90deg, #fde4a5, #cfe8d3 55%, #bcd4ee); }
+.art-budi { background: linear-gradient(90deg, #f3dcc0, #d9d2e6 55%, #c9d3dc); }
+.art-two { background: linear-gradient(90deg, #fde4a5 50%, #cfe8d3 50%); }

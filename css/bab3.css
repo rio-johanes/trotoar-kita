@@ -1,0 +1,53 @@
+/* ============================================================
+   BAB 3 · Pasar, Macet, dan Pilihan
+   - Daftar belanja di pasar
+   - Tombol pilihan (naik trotoar / tetap di jalan, kabur / bantu)
+   - Daftar ending di layar akhir
+   ============================================================ */
+
+/* Daftar belanja di pasar */
+#quest-hud {
+  position: absolute; left: .55em; top: .55em;
+  display: none; flex-direction: column; gap: .2em;
+  padding: .5em .8em; min-width: 11em;
+  font-size: .8em; color: #fff;
+  background: rgba(14, 22, 16, .82); border: 2px solid var(--y); border-radius: .6em;
+  pointer-events: none;
+}
+#quest-hud.on { display: flex; }
+#quest-hud ul { margin: .1em 0; padding: 0; list-style: none; }
+#quest-hud li::before { content: '☐ '; }
+#quest-hud li.done { color: #9be59b; text-decoration: line-through; }
+#quest-hud li.done::before { content: '☑ '; }
+#quest-hud.complete { border-color: #9be59b; }
+#camp-dialog.on.top ~ #quest-hud.on { top: auto; bottom: .55em; }
+
+/* Pilihan KABUR / BANTU Alek */
+#camp-choice {
+  position: absolute; left: 0; right: 0; top: 58%;
+  display: none; justify-content: center; gap: 1.2em;
+}
+#camp-choice.on { display: flex; animation: cardIn .5s ease; }
+#camp-choice .btn { width: auto; min-width: 9.5em; text-align: center; font-size: 1.15em; padding: .6em 1.2em; }
+#camp-choice .btn:disabled { opacity: .5; }
+
+
+/* Daftar ending di layar akhir */
+.endings { display: flex; flex-direction: column; gap: 4px; text-align: left; font-size: 13px; }
+
+/* Isi tambahan di kartu hijau (layar ending) */
+#overlay[data-kind] .note { color: #fff; background: #1f2a1f; border-color: #f6ecd8; }
+#overlay[data-kind] .res-end { margin: 0; font-size: 17px; }
+#overlay[data-kind] .res-note { margin: 0; font-size: 13px; }
+#overlay[data-kind] .endings { display: flex; flex-direction: column; gap: 4px; padding: 10px 14px; text-align: left; font-size: 14px; background: #1f2a1f; border: 3px solid #f6ecd8; border-radius: 14px; }
+
+/* Tombol PILIH ENDING (muncul setelah minimal 1 ending ditemukan) */
+.btn.g { background: #2e7d4f; color: #fff; }
+.menu-end {
+  position: absolute; left: 1.5%; top: 2.5%;
+  width: auto; padding: .45em .9em;
+  font-size: max(15px, 1.7vw);
+  background: #2e7d4f; color: #fff;
+  border: 3px solid #f6ecd8;
+}
+.menu-end .end-count { opacity: .85; font-size: .85em; }

@@ -1,0 +1,126 @@
+/* ============================================================
+   UMUM · Layar cerita (semua bab): panggung kanvas, kotak dialog, kartu judul, layar gelap, tombol jalan, tampilan HP/PC
+   ============================================================ */
+
+/* ===== CERITA UTAMA: PERJALANAN KULIAH ===== */
+#camp {
+  padding: 0;
+  gap: 0;
+  justify-content: flex-start;
+}
+.camp-obj { flex: 1; min-width: 160px; font-size: 12px; text-align: center; }
+
+.camp-stage {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+}
+.camp-stage canvas { width: 100%; }
+
+/* Kotak dialog di bagian bawah layar */
+#camp-dialog {
+  position: absolute;
+  left: 8px; right: 8px; bottom: 8px;
+  display: none;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  background: var(--card);
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  box-shadow: 0 4px 0 var(--shadow);
+  cursor: pointer;
+}
+#camp-dialog.on { display: flex; }
+#dlg-pic {
+  flex: none;
+  width: 64px; height: 64px;
+  background: var(--bg);
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+}
+.dlg-body { flex: 1; min-width: 0; }
+#dlg-text { margin: 4px 0 0; font-size: 15px; }
+#dlg-next { flex: none; width: auto; padding: 8px 12px; font-size: 13px; text-align: center; }
+
+/* Kartu judul: LEVEL 1 COMPLETED, LEVEL 2, 2 Jam Kemudian... */
+#camp-card {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+  color: #fff;
+  background: rgba(14, 22, 16, .92);
+  cursor: pointer;
+}
+#camp-card.on { display: flex; animation: cardIn .6s ease; }
+#camp-card.clear { background: rgba(14, 22, 16, .35); }
+#camp-card h1 { margin: 0; font-size: clamp(24px, 6vw, 44px); letter-spacing: 1px; text-shadow: 0 3px 0 rgba(0, 0, 0, .5); }
+#camp-card p { margin: 0; font-size: clamp(13px, 3vw, 18px); }
+@keyframes cardIn { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
+
+/* Tombol kontrol: kiri, kanan, interaksi */
+#camp-controls { visibility: hidden; }
+.ctl-move { width: 72px; flex: none; text-align: center; font-size: 22px; padding: 8px; touch-action: none; user-select: none; }
+#camp-controls #btn-act { flex: 1; text-align: center; }
+#camp-controls #btn-act:disabled { opacity: .45; }
+
+/* Layar hitam pindah scene */
+#fade {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .45s ease;
+}
+#fade.on { opacity: 1; pointer-events: all; }
+
+/* Layar sempit (HP): kotak dialog pindah ke bawah gambar supaya adegan tidak tertutup */
+@media (max-width: 640px) {
+  #camp-dialog { position: static; margin: 8px; }
+  #camp-dialog .btn { padding: 8px 10px; }
+  #dlg-text { font-size: 14px; }
+}
+
+@media (min-width: 641px) {
+  #camp-dialog.top { top: 8px; bottom: auto; }
+}
+
+
+/* ===== TAMPILAN PENUH LAYAR =====
+   Layar game memenuhi lebar jendela (rasio 2,5 : 1 tetap terjaga). --sw = lebar layar game.
+   130px = tinggi bar atas + tombol bawah; sisa ruang vertikal diisi latar gelap. */
+#game, #camp {
+  --sw: min(100vw, calc((100vh - 130px) * 2.5));
+  min-height: 100vh;
+  justify-content: flex-start;   /* bar atas di atas, tombol di bawah, layar game di tengah */
+  background: #0d130d;
+}
+#game > canvas, #camp .camp-stage { margin-block: auto; }
+@supports (height: 100dvh) {
+  #game, #camp { --sw: min(100vw, calc((100dvh - 130px) * 2.5)); min-height: 100dvh; }
+}
+#game > canvas, #camp-canvas { width: var(--sw); max-width: none; }
+#camp .camp-stage { width: var(--sw); max-width: none; font-size: max(12px, calc(var(--sw) / 60)); }
+#game .hud, #camp .hud { flex: none; }
+#game .controls, #camp .controls { max-width: min(100vw, 1100px); }
+
+/* Kotak dialog ikut membesar bersama layar (ukuran dalam em; 1em = 15px pada lebar 900px) */
+#camp-dialog { left: .55em; right: .55em; bottom: .55em; gap: .8em; padding: .65em .8em; border-radius: .9em; font-size: 1em; }
+#camp-dialog.top { top: .55em; }
+#dlg-pic { width: 4.27em; height: 4.27em; image-rendering: pixelated; }
+#dlg-text { font-size: 1em; }
+#dlg-next { font-size: .87em; }
+#camp-dialog .who { font-size: .8em; }
+
+/* HP: dialog di bawah gambar, ukuran tetap */
+@media (max-width: 640px) {
+  #camp .camp-stage { font-size: 15px; }
+  #camp-dialog { position: static; margin: 8px; }
+}

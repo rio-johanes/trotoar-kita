@@ -1,0 +1,184 @@
+{
+"idle": {
+"frames": 4,
+"w": 94,
+"h": 184,
+"ax": 49,
+"seat": null
+},
+"piringPegang": {
+"frames": 3,
+"w": 103,
+"h": 178,
+"ax": 47,
+"seat": null
+},
+"piringJalan": {
+"frames": 5,
+"w": 114,
+"h": 197,
+"ax": 48,
+"seat": null
+},
+"piringTaruh": {
+"frames": 4,
+"w": 154,
+"h": 194,
+"ax": 4,
+"seat": null
+},
+"bicara": {
+"frames": 3,
+"w": 115,
+"h": 201,
+"ax": 52,
+"seat": null
+},
+"menoleh": {
+"frames": 4,
+"w": 98,
+"h": 205,
+"ax": 50,
+"seat": null
+},
+"kaget": {
+"frames": 3,
+"w": 117,
+"h": 208,
+"ax": 53,
+"seat": null
+},
+"helm": {
+"frames": 5,
+"w": 108,
+"h": 200,
+"ax": 49,
+"seat": null
+},
+"helmLain": {
+"frames": 4,
+"w": 109,
+"h": 200,
+"ax": 49,
+"seat": null
+},
+"duduk": {
+"frames": 4,
+"w": 105,
+"h": 167,
+"ax": 54,
+"seat": 123
+},
+"dudukNoleh": {
+"frames": 5,
+"w": 98,
+"h": 166,
+"ax": 45,
+"seat": 122
+},
+"dudukBicara": {
+"frames": 4,
+"w": 111,
+"h": 171,
+"ax": 48,
+"seat": 126
+},
+"dudukSantai": {
+"frames": 4,
+"w": 116,
+"h": 176,
+"ax": 63,
+"seat": 133
+},
+"dudukMakan": {
+"frames": 4,
+"w": 105,
+"h": 179,
+"ax": 46,
+"seat": 133
+},
+"dudukTunggu": {
+"frames": 4,
+"w": 100,
+"h": 182,
+"ax": 49,
+"seat": 135
+},
+"tidurDuduk": {
+"frames": 2,
+"w": 100,
+"h": 162,
+"ax": 49,
+"seat": 118
+},
+"tidurDuduk2": {
+"frames": 2,
+"w": 138,
+"h": 153,
+"ax": 69,
+"seat": 111
+},
+"bangun": {
+"frames": 4,
+"w": 124,
+"h": 167,
+"ax": 60,
+"seat": 125
+},
+"terlentang": {
+"frames": 4,
+"w": 151,
+"h": 130,
+"ax": 72,
+"seat": 96
+},
+"obeng": {
+"frames": 4,
+"w": 134,
+"h": 187,
+"ax": 53,
+"seat": null
+},
+"kunci": {
+"frames": 4,
+"w": 114,
+"h": 187,
+"ax": 46,
+"seat": null
+},
+"tang": {
+"frames": 4,
+"w": 116,
+"h": 188,
+"ax": 48,
+"seat": null
+},
+"palu": {
+"frames": 4,
+"w": 121,
+"h": 188,
+"ax": 45,
+"seat": null
+},
+"alat": {
+"frames": 5,
+"w": 115,
+"h": 200,
+"ax": 49,
+"seat": null
+},
+"pakaiAlat": {
+"frames": 2,
+"w": 187,
+"h": 186,
+"ax": 183,
+"seat": null
+},
+"kotakAlat": {
+"frames": 1,
+"w": 104,
+"h": 195,
+"ax": 47,
+"seat": null
+}
+}

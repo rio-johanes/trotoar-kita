@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Trotoar Kita</title>
+
+  <!-- Style: satu file per bagian -->
+  <!-- gaya umum (dipakai semua bab) -->
+  <link rel="stylesheet" href="css/umum/base.css">
+  <link rel="stylesheet" href="css/umum/menu.css">
+  <link rel="stylesheet" href="css/umum/modes.css">
+  <!-- gaya khusus tiap bab -->
+  <link rel="stylesheet" href="css/bab1.css">
+  <link rel="stylesheet" href="css/umum/cerita.css">
+  <link rel="stylesheet" href="css/bab2.css">
+  <link rel="stylesheet" href="css/bab3.css">
+  <link rel="stylesheet" href="css/umum/overlay.css">
+</head>
+<body>
+
+  <!-- ========== MENU UTAMA ========== -->
+  <section class="screen on" id="menu">
+    <div class="menu-stage">
+      <img class="menu-img" src="assets/menu-bg.jpg" alt="Trotoar Kita" draggable="false">
+      <canvas id="menu-mc" width="141" height="146"></canvas>
+      <button class="hot" style="--x:33.75%;--y:37.8%;--w:32.2%;--h:11.1%" aria-label="Mulai bermain" onclick="enterFullscreen(); startCampaign()"></button>
+      <button class="hot" style="--x:33.75%;--y:50%;--w:32.2%;--h:10%"   aria-label="Pilih mode"     onclick="showScreen('modes')"></button>
+      <button class="hot" style="--x:33.9%;--y:61.7%;--w:32.2%;--h:9.6%"  aria-label="Cara bermain"   onclick="showHowTo()"></button>
+      <button class="hot" style="--x:33.9%;--y:72.8%;--w:32.2%;--h:10.2%" aria-label="Tentang game"   onclick="showAbout()"></button>
+      <div class="menu-tag">Cerita utama: ◀ ▶ jalan, E interaksi · Rintangan: Spasi / ↑ / ketuk layar untuk melompat · Motor: W / S · v1.7</div>
+      <button class="btn w menu-fs btn-fs" onclick="toggleFullscreen()" title="Layar penuh">⛶</button>
+      <button class="btn menu-end btn-ending" style="display:none" onclick="openPilihEnding()">🏁 PILIH ENDING <span class="end-count"></span></button>
+    </div>
+  </section>
+
+  <!-- ========== PILIH MODE ========== -->
+  <section class="screen" id="modes">
+    <button class="btn y back" onclick="showScreen('menu')">← KEMBALI</button>
+    <div class="chip">SIAP MENJELAJAH</div>
+    <h2 class="modes-title">PILIH MODE PERMAINAN</h2>
+    <p class="modes-desc">Tentukan cara bermainmu: ikuti cerita utama, atau langsung uji keberanianmu di trotoar kota yang ramai.</p>
+
+    <div class="modes-grid">
+      <div class="card">
+        <span class="chip chip-red">CERITA UTAMA</span>
+        <div class="art art-story">🚶 🏫 · 🛵 🔧</div>
+        <h3>ALEK &amp; BUDI</h3>
+        <p>Ikuti dua hari Alek si pejalan kaki dan Budi si pengendara motor secara bergantian: kuliah, bengkel, pasar, sampai keduanya bertemu di trotoar. 3 bab dan 3 ending yang ditentukan pilihanmu.</p>
+        <button class="btn r" onclick="enterFullscreen(); startCampaign()">▶ MULAI CERITA UTAMA</button>
+        <button class="btn y" style="margin-top:8px" onclick="enterFullscreen(); startLevel3(false)">⏩ LANGSUNG KE BAB 3</button>
+        <button class="btn g btn-ending" style="margin-top:8px; display:none" onclick="openPilihEnding()">🏁 PILIH ENDING <span class="end-count"></span></button>
+      </div>
+
+      <div class="card">
+        <span class="chip">ARKADE · 1 PEMAIN</span>
+        <div class="art">🏃‍♀️🛵</div>
+        <h3>MODE 01 · PETUALANGAN TROTOAR</h3>
+        <p>Lompati motor yang nyelonong, kerucut, dan barikade. Selesaikan 3 level sambil menjaga rasa aman.</p>
+        <button class="btn" onclick="enterFullscreen(); startLevel(0)">▶ MAIN SEKARANG</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== GAME (MODE 01) ========== -->
+  <section class="screen" id="game">
+    <div class="hud">
+      <canvas id="hud-face" class="hud-face" width="36" height="36"></canvas>
+      <b id="hud-level">Level 1</b>
+      <span>Jarak <b id="hud-dist">0</b>/<span id="hud-goal">0</span> m</span>
+      <div class="bar"><i id="hud-bar"></i></div>
+      <span>Rasa aman <b id="hud-hp">❤️❤️❤️</b></span>
+      <button class="btn w hud-pause btn-fs" onclick="toggleFullscreen()" title="Layar penuh">⛶</button>
+      <button class="btn y hud-pause" onclick="pauseGame()">⏸ JEDA</button>
+    </div>
+
+    <canvas id="canvas" width="900" height="360"></canvas>
+
+    <div class="controls">
+      <button class="btn" onclick="jump()">⬆ LOMPAT</button>
+      <button class="btn y" onclick="slideDown()">⬇ MENUNDUK</button>
+    </div>
+  </section>
+
+  <!-- ========== CERITA UTAMA: PERJALANAN KULIAH ========== -->
+  <section class="screen" id="camp">
+    <div class="hud">
+      <b id="camp-title">Kamar Alek</b>
+      <span id="camp-obj" class="camp-obj"></span>
+      <button class="btn w hud-pause" id="btn-snd" onclick="SND.setOn(!SND.on)" title="Suara dialog">🔊</button>
+      <button class="btn w hud-pause btn-fs" onclick="toggleFullscreen()" title="Layar penuh">⛶</button>
+      <button class="btn y hud-pause" onclick="campMenu()">☰ MENU</button>
+    </div>
+
+    <div class="camp-stage">
+      <canvas id="camp-canvas" width="900" height="360"></canvas>
+
+      <div id="camp-dialog">
+        <canvas id="dlg-pic" width="64" height="64"></canvas>
+        <div class="dlg-body">
+          <span class="who" id="dlg-who"></span>
+          <p id="dlg-text"></p>
+        </div>
+        <button class="btn" id="dlg-next">LANJUT ▶</button>
+      </div>
+
+      <!-- Bab 1: ponsel (pesan dari teman) -->
+      <div id="phone"><div class="ph-head">💬 Teman Kampus</div><div class="ph-body" id="ph-body"></div><button class="btn" id="ph-next">LANJUT ▶</button></div>
+
+      <div id="camp-card"><h1 id="card-h"></h1><p id="card-p"></p></div>
+
+      <!-- Level 3: daftar belanja -->
+      <div id="quest-hud">
+        <b>🧺 BELANJA KE PASAR</b>
+        <ul><li data-k="sayur">Sayuran</li><li data-k="telur">Telur</li><li data-k="minyak">Minyak goreng</li></ul>
+        <span>Progress: <b id="q-prog">0/3</b></span>
+      </div>
+
+      <!-- Level 3: pilihan setelah kecelakaan -->
+      <div id="camp-choice">
+        <button class="btn r" id="ch-kabur">1 · KABUR</button>
+        <button class="btn" id="ch-bantu">2 · BANTU ALEK</button>
+      </div>
+    </div>
+
+    <div class="controls" id="camp-controls">
+      <button class="btn w ctl-move" id="btn-left">◀</button>
+      <button class="btn w ctl-move" id="btn-right">▶</button>
+      <button class="btn y" id="btn-act" disabled>INTERAKSI (E)</button>
+    </div>
+    <div class="controls" id="ride-controls" style="display:none">
+      <button class="btn w ctl-move ctl-lane" id="btn-lane-up">▲ JALUR ATAS (W)</button>
+      <button class="btn w ctl-move ctl-lane" id="btn-lane-down">▼ JALUR BAWAH (S)</button>
+    </div>
+  </section>
+
+  <!-- Layar hitam untuk pindah scene -->
+  <div id="fade"></div>
+
+  <!-- ========== POP-UP (jeda, intro level, hasil) ========== -->
+  <div id="overlay">
+    <div class="card">
+      <h2 id="overlay-title"></h2>
+      <p id="overlay-sub" class="ov-sub"></p>
+      <div id="overlay-body"></div>
+      <div id="overlay-buttons"></div>
+    </div>
+  </div>
+
+  <!-- Script: urutan penting (ui dulu) -->
+  <!-- mesin & bagian umum (dipakai semua bab) -->
+  <script src="js/umum/ui.js"></script>
+  <script src="js/umum/sound.js"></script>
+  <script src="js/umum/assets.js"></script>
+  <script src="js/umum/scenes.js"></script>
+  <script src="js/umum/game.js"></script>
+  <script src="js/umum/cerita.js"></script>
+  <script src="js/umum/music.js"></script>
+  <script src="js/umum/motor.js"></script>
+  <script src="js/umum/efek.js"></script>
+  <script src="js/umum/budi-dasar.js"></script>
+  <script src="js/umum/sprite-baru.js"></script>
+  <!-- BAB 1 · pagi: Alek ke kampus, Budi berangkat kerja -->
+  <script src="js/bab1/alek.js"></script>
+  <script src="js/bab1/budi.js"></script>
+  <!-- BAB 2 · sore-malam: Alek pulang, Budi pulang kerja -->
+  <script src="js/bab2/alek.js"></script>
+  <script src="js/bab2/budi.js"></script>
+  <!-- BAB 3 · keesokan hari: pasar, macet, pilihan, ending -->
+  <script src="js/bab3/alek.js"></script>
+  <script src="js/bab3/kejadian.js"></script>
+  <script src="js/bab3/budi.js"></script>
+  <script src="js/bab3/pilih-ending.js"></script>
+</body>
+</html>
